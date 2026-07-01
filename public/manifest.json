@@ -1,0 +1,16 @@
+{
+  "name": "Zero-G Journal",
+  "short_name": "Zero-G",
+  "description": "Capture your thoughts in zero gravity",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#050505",
+  "theme_color": "#00d2ff",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

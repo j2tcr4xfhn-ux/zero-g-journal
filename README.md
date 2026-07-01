@@ -1,36 +1,76 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# 🌌 Zero-G Journal
 
-## Getting Started
+**「無重力空間で、思考を記録し、過去と繋がる。」**
 
-First, run the development server:
+Zero-G Journal は、宇宙空間のような没入感のあるダークモードUIの中で、日々の思考や記憶を記録するAI搭載のジャーナリングアプリです。ただ記録するだけでなく、過去の膨大なデータから「今のあなた」に関連する記憶をAIが瞬時に見つけ出し、自己解析を促します。
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+---
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## ✨ 主な機能 (Features)
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+### 1. 🎙 音声入力＆直感的な記録 (Voice-to-Text)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+キーボード入力だけでなく、マイクボタン一つで声による記録が可能です。思考を途切れさせることなく、思いついた言葉をそのまま文字としてキャプチャします。
 
-## Learn More
+### 2. 🧠 AIプロファイリングによる「問いかけ」
 
-To learn more about Next.js, take a look at the following resources:
+アプリを開くと、前回の記録やAIの分析に基づいた「あなたへの深い問いかけ」が画面上部に表示されます。何を書けばいいか迷った時は、この問いかけに答えるところから始められます。
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### 3. 🔍 記憶のベクトル検索 (Vector Search / RAG)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+あなたが入力した内容はAIによって「ベクトル（意味の座標）」に変換されます。過去の一生分の記憶の中から、今回の入力と「意味的に近い」過去の記録を自動で抽出します。
 
-## Deploy on Vercel
+### 4. 🤖 Geminiによる自己解析フィードバック (AI Processing)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Googleの最新AI（Gemini 1.5 Flash）が、あなたの現在の思考と「過去の関連する記憶」を照らし合わせます。
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **文章の整形**: 乱雑な音声入力やメモ書きを、読みやすい一人称の日記文章に整理します。
+- **客観的アドバイス**: 過去のパターンから読み取れるあなたの成長や、無意識の傾向をフィードバックします。
+- **次回の問いかけ**: 今回の気づきをさらに深めるための「次なる質問」を生成し、保存します。
+
+---
+
+## 💻 使い方 (How to Use)
+
+1. **アプリを開く**
+   - Vercelで公開されたURL（例: `https://zero-g-journal-dv3g.vercel.app/`）にアクセスします。
+   - 画面上部にAIからの問いかけと、最下部に「前回の記録（Previous Entry）」が表示されます。
+2. **思考を記録する**
+   - マイクボタン（🎤）を押して話し始めるか、テキストボックスに直接文字を入力します。
+3. **送信して分析を待つ**
+   - 右下の「送信ボタン」を押すと、宇宙空間へのスキャンアニメーションが始まります。
+   - AIが過去の記憶を検索・分析し、あなたへのフィードバック（Result Card）を画面上にフェードインさせます。
+
+---
+
+## 🛠 システム構成 (Tech Stack)
+
+このアプリケーションは、完全なサーバーレス・アーキテクチャで構築されています。
+
+- **Frontend / Framework**: Next.js (App Router), React
+- **Styling**: Tailwind CSS v4 (Glassmorphism & Custom Animations)
+- **Database**: Supabase (PostgreSQL + pgvector拡張機能によるベクトルデータベース)
+- **AI Models**:
+  - `text-embedding-004` (文章のベクトル化)
+  - `gemini-1.5-flash` (テキスト整形および分析・推論)
+- **Hosting**: Vercel
+
+---
+
+## ⚙️ 開発者向けセットアップ (Developer Setup)
+
+環境変数（`.env.local` または Vercelの設定）として以下の3つが必要です。
+
+- `NEXT_PUBLIC_SUPABASE_URL`: SupabaseのプロジェクトURL
+- `NEXT_PUBLIC_SUPABASE_ANON_KEY`: SupabaseのAPIキー
+- `GEMINI_API_KEY`: Google Gemini APIキー
+
+### Supabaseのデータベース設定
+
+ベクトル検索を有効にするために、SupabaseのSQLエディタで以下の設定を行う必要があります。
+
+1. **pgvector拡張の有効化**
+2. **entries テーブルの作成** (`id`, `cleaned_text`, `ai_question`, `embedding`, `created_at`)
+3. **ベクトル検索用関数の作成** (`match_entries`)
+
+_(※ベクトル検索用の関数が未設定の場合でも、アプリ自体はクラッシュせず、単発のAI分析アプリとして動作するよう安全設計されています)_

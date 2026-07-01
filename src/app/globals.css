@@ -3,7 +3,12 @@
 @theme {
   --color-space-black: #050505;
   --color-space-panel: rgba(255, 255, 255, 0.03);
-  --color-space-panel-hover: rgba(255, 255, 255, 0.06);
+  --color-space-panel-hover: rgba(
+    255,
+    255,
+    255,
+    0.06
+  );
   --color-accent: #00d2ff;
   --color-accent-glow: rgba(0, 210, 255, 0.25);
   --color-accent-deep: #009ec2;
@@ -14,14 +19,18 @@
 }
 
 /* Base styles */
-html, body, #root {
+html,
+body,
+#root {
   min-height: 100vh;
   margin: 0;
   padding: 0;
 }
 
 body {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans JP', sans-serif;
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI",
+    "Noto Sans JP", sans-serif;
   background-color: var(--color-space-black);
   color: var(--color-text-main);
   -webkit-font-smoothing: antialiased;
@@ -60,8 +69,12 @@ body {
 }
 
 @keyframes fade-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 @keyframes slide-in {
@@ -87,29 +100,42 @@ body {
 }
 
 @keyframes shimmer {
-  0% { background-position: -200% 0; }
-  100% { background-position: 200% 0; }
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
 }
 
 @keyframes twinkle {
-  0%, 100% { opacity: 0.2; }
-  50% { opacity: 0.8; }
+  0%,
+  100% {
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 0.8;
+  }
 }
 
 .animate-float-up {
-  animation: float-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: float-up 0.8s
+    cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .animate-float-up-delay-1 {
-  animation: float-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+  animation: float-up 0.8s
+    cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
 }
 
 .animate-float-up-delay-2 {
-  animation: float-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+  animation: float-up 0.8s
+    cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
 }
 
 .animate-float-up-delay-3 {
-  animation: float-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
+  animation: float-up 0.8s
+    cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
 }
 
 .animate-fade-in {
@@ -117,11 +143,13 @@ body {
 }
 
 .animate-slide-in {
-  animation: slide-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: slide-in 0.6s
+    cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .animate-pulse-ring {
-  animation: pulse-ring 1.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  animation: pulse-ring 1.2s
+    cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
 
 /* Textarea placeholder */
@@ -132,9 +160,13 @@ textarea::placeholder {
 
 /* Glow effect for accent elements */
 .glow-accent {
-  box-shadow: 0 0 20px var(--color-accent-glow), 0 0 40px rgba(0, 210, 255, 0.1);
+  box-shadow:
+    0 0 20px var(--color-accent-glow),
+    0 0 40px rgba(0, 210, 255, 0.1);
 }
 
 .glow-danger {
-  box-shadow: 0 0 20px var(--color-danger-glow), 0 0 40px rgba(239, 68, 68, 0.1);
+  box-shadow:
+    0 0 20px var(--color-danger-glow),
+    0 0 40px rgba(239, 68, 68, 0.1);
 }
